@@ -1,0 +1,47 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F17" />
+      <stop offset="50%" stop-color="#111726" />
+      <stop offset="100%" stop-color="#161F33" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Circular Base -->
+  <rect width="256" height="256" rx="128" fill="url(#bgGrad)" />
+  <circle cx="128" cy="128" r="126" stroke="url(#accentGrad)" stroke-width="2" stroke-opacity="0.5" />
+  <circle cx="128" cy="128" r="100" fill="url(#glowGrad)" />
+
+  <!-- Neural Network Constellation Lines -->
+  <line x1="70" y1="80" x2="128" y2="50" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="3 3" />
+  <line x1="128" y1="50" x2="186" y2="80" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="3 3" />
+  <line x1="70" y1="80" x2="128" y2="130" stroke="#6366f1" stroke-opacity="0.3" stroke-width="1.5" />
+  <line x1="186" y1="80" x2="128" y2="130" stroke="#6366f1" stroke-opacity="0.3" stroke-width="1.5" />
+  <line x1="128" y1="130" x2="70" y2="180" stroke="#a855f7" stroke-opacity="0.3" stroke-width="1.5" />
+  <line x1="128" y1="130" x2="186" y2="180" stroke="#a855f7" stroke-opacity="0.3" stroke-width="1.5" />
+
+  <!-- Neural Nodes -->
+  <circle cx="70" cy="80" r="4" fill="#38bdf8" filter="url(#glow)" />
+  <circle cx="128" cy="50" r="5" fill="#38bdf8" filter="url(#glow)" />
+  <circle cx="186" cy="80" r="4" fill="#6366f1" filter="url(#glow)" />
+  <circle cx="128" cy="130" r="6" fill="#818cf8" filter="url(#glow)" />
+  <circle cx="70" cy="180" r="4" fill="#a855f7" filter="url(#glow)" />
+  <circle cx="186" cy="180" r="4" fill="#38bdf8" filter="url(#glow)" />
+
+  <!-- Monogram Center Text -->
+  <text x="128" y="146" text-anchor="middle" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="900" font-size="44" fill="url(#accentGrad)" letter-spacing="1">PKP</text>
+  <text x="128" y="174" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" fill="#94a3b8" letter-spacing="3">AI • ML</text>
+</svg>
