@@ -146,7 +146,7 @@ export function Contact() {
                 </a>
 
                 <a
-                  href="https://linkedin.com/in/pallavi-kp"
+                  href="https://www.linkedin.com/in/pallavi-k-p-9719ab2a0/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-dark-900/80 hover:bg-slate-100 dark:hover:bg-dark-800 border border-slate-200/60 dark:border-slate-800/60 transition-all group"
@@ -158,7 +158,7 @@ export function Contact() {
                         LinkedIn
                       </div>
                       <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                        linkedin.com/in/pallavi-kp
+                        linkedin.com/in/pallavi-k-p-9719ab2a0
                       </div>
                     </div>
                   </div>

@@ -40,7 +40,7 @@ export function Footer() {
               <Github className="w-4 h-4" />
             </a>
             <a
-              href="https://linkedin.com/in/pallavi-kp"
+              href="https://www.linkedin.com/in/pallavi-k-p-9719ab2a0/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"

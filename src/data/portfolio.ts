@@ -15,6 +15,7 @@ export const PERSONAL_INFO = {
     "Final-year B.E. student in Artificial Intelligence & Machine Learning at Bangalore Institute of Technology (VTU), graduating 2027, CGPA 8.06. Currently GenAI Engineer Intern at OxiqAI (remote), building full-stack AI systems, agentic architectures, and multimodal ML pipelines. Focused on production-grade AI: RAG, multi-agent orchestration, and applied ML across domains like geopolitical risk, medical diagnostics, food safety compliance, and blockchain-integrated data systems.",
   location: "Bangalore, India",
   email: "kppallavi712@gmail.com",
+  phone: "+91-9019117377",
   education: {
     degree: "B.E. in Artificial Intelligence & Machine Learning",
     institution: "Bangalore Institute of Technology (VTU)",
@@ -33,8 +34,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     name: "LinkedIn",
-    url: "https://linkedin.com/in/pallavi-kp",
-    display: "linkedin.com/in/pallavi-kp",
+    url: "https://www.linkedin.com/in/pallavi-k-p-9719ab2a0/",
+    display: "linkedin.com/in/pallavi-k-p",
     icon: "linkedin",
   },
   {
