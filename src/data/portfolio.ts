@@ -8,11 +8,11 @@ import {
 
 export const PERSONAL_INFO = {
   name: "Pallavi K P",
-  title: "GenAI Engineer & AI/ML Systems Builder",
+  title: "GenAI Engineer & Full-Stack Systems Builder",
   shortBio:
     "Building full-stack AI systems, agentic architectures, and multimodal ML pipelines. Focused on production-grade AI: RAG, multi-agent orchestration, and applied ML across complex domains.",
   fullAbout:
-    "Final-year B.E. student in Artificial Intelligence & Machine Learning at Bangalore Institute of Technology (VTU), graduating 2027, CGPA 8.06. Currently GenAI Engineer Intern at OxiqAI (remote), building full-stack AI systems, agentic architectures, and multimodal ML pipelines. Focused on production-grade AI: RAG, multi-agent orchestration, and applied ML across domains like geopolitical risk, medical diagnostics, food safety compliance, and blockchain-integrated data systems.",
+    "Final-year B.E. student in Artificial Intelligence & Machine Learning at Bangalore Institute of Technology (VTU), graduating 2027, CGPA 8.06. Former GenAI Engineer Intern at OxiqAI (remote), where I built full-stack AI systems, agentic architectures, and multimodal ML pipelines. Focused on production-grade AI: RAG, multi-agent orchestration, and applied ML across domains like geopolitical risk, medical diagnostics, food safety compliance, and blockchain-integrated data systems.",
   location: "Bangalore, India",
   email: "kppallavi712@gmail.com",
   phone: "+91-9019117377",
@@ -51,7 +51,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "GenAI Engineer Intern",
     company: "OxiqAI",
     type: "Remote",
-    period: "June 2026 – Present",
+    period: "June 2026 – September 2026",
     bullets: [
       "Engineered and debugged a multi-agent orchestration pipeline (7+ sequential sub-agents with human-in-the-loop checkpoints) using FastAPI, PostgreSQL, Supabase",
       "Built a read-only monitoring sub-agent and frontend-backend integration layer for real-time pipeline state tracking",

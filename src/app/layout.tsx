@@ -1,34 +1,38 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-heading",
   display: "swap",
+  weight: ["500", "600", "700"],
 });
 
-const jetBrainsMono = JetBrains_Mono({
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pallavikp.vercel.app"),
-  title: "Pallavi K P — GenAI Engineer & AI/ML Systems Builder",
+  title: "Pallavi K P | GenAI Engineer & Full-Stack Systems Builder",
   description:
-    "Production-grade AI systems, multi-agent orchestration, and multimodal ML pipelines. Final-year AI/ML student at BIT Bangalore & GenAI Engineer Intern at OxiqAI.",
+    "Production-grade AI systems, multi-agent orchestration, and multimodal ML pipelines. Final-year AI/ML student at BIT Bangalore and former GenAI Engineer Intern at OxiqAI.",
   keywords: [
     "Pallavi K P",
     "GenAI Engineer",
+    "Full-Stack Systems Builder",
     "AI/ML Systems Builder",
     "Multi-Agent Orchestration",
     "GraphRAG",
@@ -45,16 +49,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://pallavikp.vercel.app",
-    title: "Pallavi K P — GenAI Engineer & AI/ML Systems Builder",
+    title: "Pallavi K P | GenAI Engineer & Full-Stack Systems Builder",
     description:
-      "Building full-stack AI systems, agentic architectures, and multimodal ML pipelines. Explore projects, research publications, and benchmarks.",
+      "Production-grade AI systems, multi-agent orchestration, and multimodal ML pipelines. Explore projects, research publications, and benchmarks.",
     siteName: "Pallavi K P Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pallavi K P — GenAI Engineer & AI/ML Systems Builder",
+    title: "Pallavi K P | GenAI Engineer & Full-Stack Systems Builder",
     description:
-      "Building full-stack AI systems, agentic architectures, and multimodal ML pipelines.",
+      "Production-grade AI systems, multi-agent orchestration, and multimodal ML pipelines.",
     creator: "@pallavi24kp",
   },
   robots: {
@@ -76,13 +80,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="light">
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${jetBrainsMono.variable} font-sans`}
+        className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} font-sans`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
+          forcedTheme="light"
           enableSystem={false}
           disableTransitionOnChange
         >

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Pallavi K P — GenAI Engineer & AI/ML Systems Builder";
+export const alt = "Pallavi K P | GenAI Engineer & Full-Stack Systems Builder";
 export const size = {
   width: 1200,
   height: 630,

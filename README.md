@@ -1,42 +1,56 @@
 # Pallavi K P — Personal Portfolio Website
 
-Production-ready personal portfolio website for **Pallavi K P** (GenAI Engineer & AI/ML Systems Builder). Built with **Next.js 14 (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**, fully optimized for zero-configuration deployment on **Vercel**.
+Production-grade personal portfolio website for **Pallavi K P** (GenAI Engineer & Full-Stack Systems Builder). Built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**, fully optimized for zero-configuration deployment on **Vercel**.
 
 ---
 
-## 🚀 Key Features
+## Key Features & Design Philosophy
 
-- **Next.js 14 App Router**: Modern server and client components with nested routing and edge-ready API routes.
-- **Dark Mode by Default**: High-contrast, dark neutral technical theme (`#0B0F17`) with cyan/violet accents and a light mode toggle powered by `next-themes`.
-- **Typography (`next/font`)**:
-  - `Space Grotesk` for sharp geometric headings
-  - `Inter` for clean, highly readable body copy
-  - `JetBrains Mono` for badges, technical metadata, and metrics
-- **Framer Motion Animations**: Subtle entrance animations, scroll reveals, and fluid layout filtering for project cards.
-- **Interactive Project Filtering**: Filter the 7 featured systems across `GenAI`, `ML`, `Full-Stack`, `Blockchain`, and `Team Project`.
-- **Highlighted Metrics & Live Indicators**: Each card showcases key performance indicators (e.g., `<100ms Latency`, `96.7% Accuracy`, `38.2M+ Events`) with pulsating live demo indicators for deployed platforms (`FoodSafe`, `TransitOps`).
-- **Downloadable Resume**: Professional PDF served directly from `/public/resume.pdf`.
-- **Working Contact Pipeline**: Dedicated serverless API route (`/api/contact`) with validation and instant `mailto:` fallback.
-- **SEO & Social Share**:
-  - Dynamic Open Graph image generation via `src/app/opengraph-image.tsx`
-  - Automated `robots.txt` (`src/app/robots.ts`)
-  - Automated `sitemap.xml` (`src/app/sitemap.ts`)
-  - Semantic HTML5, ARIA labels, and Lighthouse performance optimization.
+- **Human-Crafted Editorial Visual System**: Designed with intentional typographic hierarchy, structural hairline rules, and purposeful whitespace, deliberately avoiding generic AI-generated templates and tropes.
+- **Foundry Slate & Precision Cobalt Aesthetic**:
+  - Crisp, high-contrast light theme engineered for legibility and clarity.
+  - Primary Ground: `#fafbfc` (Drafting Paper White)
+  - Surface: `#ffffff`
+  - Structural Hairline Borders: `#e2e8f0`
+  - High-Contrast Inks: `#0f172a` (Primary Slate) & `#475569` (Secondary Slate)
+  - Restrained Signal Accent: `#2563eb` (Precision Cobalt)
+- **Distinctive Typography**:
+  - **Space Grotesk**: Geometric display grotesque with mechanical terminals for headings.
+  - **Plus Jakarta Sans**: Highly legible, balanced workhorse text face for body copy.
+  - **JetBrains Mono**: Used strictly for code identifiers and terminal syntax.
+- **Architectural Layout Hierarchy**:
+  - **Flagship Command-Center Blueprint**: Deep asymmetric showcase for the *War Risk Prediction System (AetherGuard)* with live Celery/Postgres specs, $R^2=0.86$ model gate, and 38.2M+ GDELT event metrics.
+  - **Active Live Deployments**: Dedicated showcases for *FoodSafe Intelligence Platform* (GraphRAG) and *TransitOps* (Odoo '26 Hackathon fleet operations platform).
+  - **Engineering Systems Ledger**: Clean horizontal partitioned ledger for specialized AI/ML systems and research implementations.
+- **Direct Communications Console**: Executive-grade contact channels with one-click email copying, phone/WhatsApp coordinates, and GitHub/LinkedIn profiles.
+- **Accessible & Responsive**: Fully responsive across mobile, tablet, and desktop displays, with visible keyboard focus rings (`:focus-visible`) and full respect for `prefers-reduced-motion`.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Framework**: Next.js 14.2 (App Router)
 - **Language**: TypeScript 5
 - **Styling**: Tailwind CSS 3.4
-- **Animation**: Framer Motion 11
+- **Animation**: Framer Motion 11 (restrained to an orchestrated hero mount reveal)
 - **Icons**: Lucide React
-- **Theming**: Next-Themes
+- **Fonts**: Space Grotesk & Plus Jakarta Sans via `next/font/google`
 
 ---
 
-## 💻 Local Development Setup
+## Featured Systems & Engineering Highlights
+
+1. **War Risk Prediction System (AetherGuard)**: Real-time 3D geospatial intelligence platform processing 38.2M+ GDELT events across 703 country pairs with LightGBM/XGBoost ($R^2=0.86$).
+2. **FoodSafe Intelligence Platform**: Enterprise GraphRAG compliance engine using Neo4j, Qdrant, Google Gemini 5-agent suite, PaddleOCR, and GLiNER.
+3. **TransitOps Platform**: Full-stack fleet operations platform with strict service-layer business rules, 73 passing E2E tests, and AI Dispatch Copilot (Odoo Hackathon '26).
+4. **Multimodal Behavioral Observability Engine**: Real-time triage combining DistilRoBERTa sentiment analysis, keystroke telemetry, and acoustic voice signals with sub-millisecond inference (0.1ms).
+5. **Pathogen Detection Diagnostic System**: Tri-modal diagnostic pipeline achieving 96.7% accuracy (malaria) and 94.2% accuracy (DNA pathogens); co-authored IEEE-format research paper.
+6. **Blockchain-Based ML Data Sharing**: Decentralized training data protocol using Solidity, Hardhat, IPFS/Pinata, and Microsoft 0xDeCA10B research.
+7. **Automated Video Dubbing System**: End-to-end pipeline with Whisper, IndicTrans2, edge-tts, and FFmpeg visual zero-re-encoding.
+
+---
+
+## Local Development Setup
 
 ### Prerequisites
 
@@ -56,7 +70,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the portfolio.
 
 ### 3. Build for Production
 
@@ -67,90 +81,46 @@ npm run start
 
 ---
 
-## ☁️ Zero-Config Vercel Deployment
-
-This project is structured specifically for zero-configuration deployment to Vercel.
-
-### Method 1: Deploy with Vercel CLI
-
-```bash
-npm install -g vercel
-vercel
-```
-
-Follow the prompts. Vercel automatically detects Next.js 14 and configures the build settings.
-
-### Method 2: Deploy via GitHub & Vercel Dashboard
-
-1. Push your repository to GitHub:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial production portfolio release"
-   git branch -M main
-   git remote add origin https://github.com/pallavi24kp/portfolio.git
-   git push -u origin main
-   ```
-2. Navigate to [vercel.com/new](https://vercel.com/new).
-3. Import your `portfolio` repository.
-4. Click **Deploy**. Vercel will build and deploy the site automatically.
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 ├── public/
-│   ├── avatar.svg             # Monogram / abstract AI avatar
+│   ├── avatar.svg             # Monogram / abstract avatar
 │   └── resume.pdf             # Downloadable resume document
 ├── src/
 │   ├── app/
-│   │   ├── api/
-│   │   │   └── contact/
-│   │   │       └── route.ts   # Contact form submission endpoint
-│   │   ├── globals.css        # Tailwind directives and theme styles
-│   │   ├── layout.tsx         # Root layout with fonts & ThemeProvider
+│   │   ├── globals.css        # Core design tokens and base styles
+│   │   ├── layout.tsx         # Root layout with Google Fonts
 │   │   ├── opengraph-image.tsx# Dynamic OG image generator
 │   │   ├── page.tsx           # Single-page assembly
 │   │   ├── robots.ts          # SEO crawler rules
 │   │   └── sitemap.ts         # SEO sitemap index
 │   ├── components/
-│   │   ├── providers/
-│   │   │   └── ThemeProvider.tsx # Next-themes client wrapper
 │   │   ├── ui/
-│   │   │   ├── ProjectCard.tsx   # Interactive project card with metric pill
-│   │   │   ├── SectionHeading.tsx# Standardized section header
-│   │   │   └── ThemeToggle.tsx   # Dark/light theme switch
-│   │   ├── About.tsx          # Education & background summary
-│   │   ├── Achievements.tsx   # Research paper, awards, leadership
-│   │   ├── Contact.tsx        # Contact form and channels
-│   │   ├── Experience.tsx     # OxiqAI internship timeline
-│   │   ├── Footer.tsx         # Social links, copyright, back-to-top
-│   │   ├── Hero.tsx           # Intro, CTAs, and live metric highlights
-│   │   ├── Navbar.tsx         # Responsive sticky header
-│   │   ├── Projects.tsx       # Filterable projects grid
-│   │   └── Skills.tsx         # Grouped technical skill pills
+│   │   │   └── SectionHeading.tsx # Standardized section header
+│   │   ├── About.tsx          # Background, education & engineering pillars
+│   │   ├── Achievements.tsx   # IEEE publication, awards, leadership
+│   │   ├── Contact.tsx        # Direct communication channels
+│   │   ├── Experience.tsx     # OxiqAI internship timeline & impact
+│   │   ├── Footer.tsx         # Direct links, copyright, and back-to-top
+│   │   ├── Hero.tsx           # Intro, CTAs, and profile focus dossier
+│   │   ├── Navbar.tsx         # Clean masthead with sticky navigation
+│   │   ├── Projects.tsx       # Flagship blueprint & systems ledger
+│   │   └── Skills.tsx         # Grouped technical skill chips
 │   ├── data/
-│   │   └── portfolio.ts       # Typed content data source
+│   │   └── portfolio.ts       # Typed portfolio content data source
 │   ├── lib/
-│   │   └── utils.ts           # Classnames utility
+│   │   └── utils.ts           # Utility functions
 │   └── types/
-│       └── index.ts           # TypeScript interfaces
+│       └── index.ts           # TypeScript data interfaces
 ├── next.config.mjs
 ├── package.json
-├── postcss.config.mjs
 ├── tailwind.config.ts
 └── tsconfig.json
 ```
 
 ---
 
-## 📝 Customization
-
-All text content, project details, and contact links are centralized in [`src/data/portfolio.ts`](src/data/portfolio.ts). To update your details or project descriptions, edit that file directly.
-
----
-
-## 📄 License
+## License
 
 MIT License © 2026 Pallavi K P.

@@ -2,30 +2,11 @@
 
 import React, { useState } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { PERSONAL_INFO, SOCIAL_LINKS } from "@/data/portfolio";
-import {
-  Mail,
-  Copy,
-  Check,
-  Send,
-  Github,
-  Linkedin,
-  ArrowUpRight,
-  MessageSquare,
-} from "lucide-react";
+import { PERSONAL_INFO } from "@/data/portfolio";
+import { Github, Linkedin, Mail, Phone, MapPin, Copy, Check, ArrowUpRight } from "lucide-react";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
-    "idle"
-  );
-  const [errorMessage, setErrorMessage] = useState("");
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
@@ -33,274 +14,148 @@ export function Contact() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("loading");
-    setErrorMessage("");
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to send message.");
-      }
-
-      setStatus("success");
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    } catch (err: any) {
-      setStatus("error");
-      setErrorMessage(err.message || "Something went wrong.");
-    }
-  };
-
   return (
-    <section id="contact" className="py-20 sm:py-28 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-16 sm:py-24 border-b border-foundry-border">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          number="06"
-          badge="Initiate Transmission"
-          title="Get In Touch"
-          description="Interested in collaborating on production AI systems, agentic pipelines, or high-throughput ML engineering? Let's connect."
+          title="Direct Communication"
+          description="Open for discussions on full-stack AI engineering, multi-agent architectures, or technical collaboration."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Direct channels */}
-          <div className="lg:col-span-5 space-y-4">
-            {/* Quick Email Copy Card */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-dark-850/80 backdrop-blur-md p-6 shadow-sm">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 rounded-xl bg-sky-500/10 text-sky-500">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <div>
-                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                    Direct Email
-                  </span>
-                  <h4 className="text-base sm:text-lg font-heading font-bold text-slate-900 dark:text-white">
-                    {PERSONAL_INFO.email}
-                  </h4>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+          {/* Coordinates Card */}
+          <div className="md:col-span-7 rounded-md border border-foundry-border bg-foundry-surface p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-semibold text-ink-primary pb-3 border-b border-foundry-border">
+                Primary Contact Channels
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
-                <button
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-slate-100 dark:bg-dark-800 hover:bg-slate-200 dark:hover:bg-dark-750 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700/60 transition-colors"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-500" />
-                      <span className="text-emerald-600 dark:text-emerald-400">
-                        Copied to Clipboard!
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>Copy Email Address</span>
-                    </>
-                  )}
-                </button>
+              <div className="mt-6 space-y-6">
+                <div>
+                  <span className="text-xs text-ink-muted block font-medium">
+                    Email Address
+                  </span>
+                  <div className="flex items-center justify-between mt-1.5 flex-wrap gap-2">
+                    <a
+                      href={`mailto:${PERSONAL_INFO.email}`}
+                      className="font-heading font-medium text-base sm:text-lg text-ink-primary hover:text-signal-cobalt transition-colors"
+                    >
+                      {PERSONAL_INFO.email}
+                    </a>
+                    <button
+                      onClick={handleCopyEmail}
+                      className="text-xs text-ink-secondary hover:text-ink-primary px-2.5 py-1 rounded border border-foundry-border hover:border-foundry-border-hover bg-foundry-elevated flex items-center gap-1.5 transition-colors"
+                      aria-label="Copy email address"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-signal-emerald" />
+                          <span className="text-signal-emerald font-medium">Copied to clipboard</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-ink-muted" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
 
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-sky-500 hover:bg-sky-600 text-white shadow-sm transition-colors"
-                >
-                  <span>Open Mail Client</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                <div className="pt-5 border-t border-foundry-border">
+                  <span className="text-xs text-ink-muted block font-medium">
+                    Direct Phone / WhatsApp
+                  </span>
+                  <div className="flex items-center gap-2 mt-1.5">
+                    <Phone className="w-4 h-4 text-ink-muted" />
+                    <span className="font-heading font-medium text-sm sm:text-base text-ink-primary">
+                      {PERSONAL_INFO.phone}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pt-5 border-t border-foundry-border">
+                  <span className="text-xs text-ink-muted block font-medium">
+                    Location &amp; Work Modality
+                  </span>
+                  <div className="flex items-center gap-2 mt-1.5">
+                    <MapPin className="w-4 h-4 text-ink-muted" />
+                    <span className="font-medium text-sm text-ink-primary">
+                      {PERSONAL_INFO.location}
+                    </span>
+                    <span className="text-xs text-ink-muted">
+                      (Open to Onsite, Hybrid &amp; Remote)
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Social channels */}
-            <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-dark-850/80 backdrop-blur-md p-6 shadow-sm">
-              <h4 className="text-xs font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">
-                Digital Presence
-              </h4>
+            <div className="mt-8 pt-5 border-t border-foundry-border">
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded text-xs font-medium bg-signal-cobalt text-white hover:bg-signal-cobalt-hover transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+                Compose Direct Email
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
 
-              <div className="space-y-3">
+          {/* Network Profiles Card */}
+          <div className="md:col-span-5 rounded-md border border-foundry-border bg-foundry-surface p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-semibold text-ink-primary pb-3 border-b border-foundry-border">
+                Network &amp; Code Repositories
+              </div>
+
+              <div className="mt-6 space-y-3.5">
                 <a
                   href="https://github.com/pallavi24kp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-dark-900/80 hover:bg-slate-100 dark:hover:bg-dark-800 border border-slate-200/60 dark:border-slate-800/60 transition-all group"
+                  className="flex items-center justify-between p-4 rounded bg-foundry-elevated border border-foundry-border hover:border-foundry-border-hover transition-colors group"
                 >
                   <div className="flex items-center gap-3">
-                    <Github className="w-5 h-5 text-slate-700 dark:text-slate-300 group-hover:text-sky-500" />
+                    <Github className="w-5 h-5 text-ink-primary" />
                     <div>
-                      <div className="text-sm font-heading font-semibold text-slate-900 dark:text-white">
-                        GitHub
+                      <div className="text-sm font-semibold text-ink-primary group-hover:text-signal-cobalt transition-colors">
+                        GitHub Profile
                       </div>
-                      <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                        github.com/pallavi24kp
+                      <div className="text-xs text-ink-muted">
+                        pallavi24kp
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-sky-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-signal-cobalt transition-colors" />
                 </a>
 
                 <a
                   href="https://www.linkedin.com/in/pallavi-k-p-9719ab2a0/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-dark-900/80 hover:bg-slate-100 dark:hover:bg-dark-800 border border-slate-200/60 dark:border-slate-800/60 transition-all group"
+                  className="flex items-center justify-between p-4 rounded bg-foundry-elevated border border-foundry-border hover:border-foundry-border-hover transition-colors group"
                 >
                   <div className="flex items-center gap-3">
-                    <Linkedin className="w-5 h-5 text-slate-700 dark:text-slate-300 group-hover:text-sky-500" />
+                    <Linkedin className="w-5 h-5 text-ink-primary" />
                     <div>
-                      <div className="text-sm font-heading font-semibold text-slate-900 dark:text-white">
-                        LinkedIn
+                      <div className="text-sm font-semibold text-ink-primary group-hover:text-signal-cobalt transition-colors">
+                        LinkedIn Profile
                       </div>
-                      <div className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                        linkedin.com/in/pallavi-k-p-9719ab2a0
+                      <div className="text-xs text-ink-muted">
+                        pallavi-k-p
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-sky-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <ArrowUpRight className="w-4 h-4 text-ink-muted group-hover:text-signal-cobalt transition-colors" />
                 </a>
               </div>
             </div>
-          </div>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-7 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/70 dark:bg-dark-850/80 backdrop-blur-md p-6 sm:p-8 shadow-sm">
-            <h3 className="text-xl font-heading font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-sky-500" />
-              Send a Message
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-6 font-sans">
-              Drop a note directly to my inbox. I typically respond within 24 hours.
-            </p>
-
-            {status === "success" ? (
-              <div className="p-6 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-center animate-in fade-in">
-                <div className="w-10 h-10 mx-auto rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center mb-3">
-                  <Check className="w-5 h-5" />
-                </div>
-                <h4 className="text-base font-heading font-bold text-emerald-800 dark:text-emerald-300">
-                  Message Transmitted!
-                </h4>
-                <p className="text-xs sm:text-sm text-emerald-700 dark:text-emerald-400 mt-1">
-                  Thank you for reaching out. I look forward to reading your message.
-                </p>
-                <button
-                  onClick={() => setStatus("idle")}
-                  className="mt-4 px-4 py-2 rounded-lg text-xs font-mono font-medium bg-emerald-600 text-white hover:bg-emerald-700 transition-colors"
-                >
-                  Send Another Message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="contact-name"
-                      className="block text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5"
-                    >
-                      Your Name <span className="text-sky-500">*</span>
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      required
-                      placeholder="e.g. Alex Rivera"
-                      value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-750 bg-white/80 dark:bg-dark-900/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/50 text-sm font-sans"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="block text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5"
-                    >
-                      Your Email <span className="text-sky-500">*</span>
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      required
-                      placeholder="e.g. alex@company.com"
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-750 bg-white/80 dark:bg-dark-900/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/50 text-sm font-sans"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-subject"
-                    className="block text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5"
-                  >
-                    Subject
-                  </label>
-                  <input
-                    id="contact-subject"
-                    type="text"
-                    placeholder="e.g. GenAI System Architecture / Opportunities"
-                    value={formData.subject}
-                    onChange={(e) =>
-                      setFormData({ ...formData, subject: e.target.value })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-750 bg-white/80 dark:bg-dark-900/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/50 text-sm font-sans"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-message"
-                    className="block text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5"
-                  >
-                    Message <span className="text-sky-500">*</span>
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={4}
-                    required
-                    placeholder="Tell me about your project, team, or opportunity..."
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-750 bg-white/80 dark:bg-dark-900/80 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/50 text-sm font-sans resize-none"
-                  />
-                </div>
-
-                {errorMessage && (
-                  <p className="text-xs text-rose-500 font-mono">
-                    {errorMessage}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-mono font-medium bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white shadow-md shadow-sky-500/20 disabled:opacity-60 transition-all cursor-pointer"
-                >
-                  {status === "loading" ? (
-                    <span>Transmitting...</span>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Transmit Message</span>
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
+            <div className="mt-8 pt-5 border-t border-foundry-border text-xs text-ink-muted leading-relaxed">
+              Available for full-time GenAI and AI/ML engineering roles upon graduation (2027) as well as immediate high-impact internship or research collaborations.
+            </div>
           </div>
         </div>
       </div>
